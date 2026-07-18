@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPink | Joyería de Lujo</title>
+    <!-- Google Fonts: Cinzel para títulos y Poppins para texto general -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Enlace al archivo de estilos exclusivo -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN (NAVBAR) -->
+    <!-- BARRA DE NAVEGACIÓN (NAVBAR) -->
+    <header class="navbar">
+      <div class="nav-container">
+          <a href="#" class="logo">MediPink</a>
+          <nav class="nav-menu">
+              <a href="#catalogo" class="nav-link">Colección</a>
+              <a href="#" id="btn-admin-panel" class="nav-link hidden">Panel Vendedor</a>
+          </nav>
+          <div class="nav-actions">
+              <button id="btn-login-modal" class="btn-icon-text">Iniciar Sesión</button>
+              
+              <!-- BOTÓN DE CERRAR SESIÓN NUEVO -->
+              <button id="btn-logout-navbar" class="btn-icon-text hidden" style="color: var(--rosa-oscuro); font-weight: 600;">Cerrar Sesión</button>
+              
+              <div class="cart-icon-container" id="btn-toggle-cart">
+                  <span class="cart-icon">🛒</span>
+                  <span id="cart-count" class="cart-badge">0</span>
+              </div>
+          </div>
+      </div>
+  </header>
+
+    <!-- SECCIÓN HERO -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Elegancia Eterna</h1>
+            <p>Descubre piezas exclusivas diseñadas para brillar contigo.</p>
+            <a href="#catalogo" class="btn-premium">Ver Colección</a>
+        </div>
+    </section>
+
+    <!-- CARRUSEL AUTOMÁTICO DE DESTACADOS -->
+    <section class="carousel-section">
+        <h2 class="section-title">Piezas Exclusivas</h2>
+        <div class="carousel-container">
+            <div class="carousel-track" id="carousel-track">
+                <!-- Las imágenes del carrusel se inyectarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PRINCIPAL: CATÁLOGO Y FILTROS -->
+    <main id="catalogo" class="catalog-section">
+        <h2 class="section-title">Nuestra Colección</h2>
+        
+        <!-- Barra de Búsqueda y Filtros -->
+        <div class="filter-bar">
+            <input type="text" id="search-input" placeholder="Buscar joya...">
+            <select id="category-filter">
+                <option value="todos">Todas las categorías</option>
+                <option value="anillos">Anillos</option>
+                <option value="collares">Collares</option>
+                <option value="pulseras">Pulseras</option>
+                <option value="aros">Aros</option>
+            </select>
+        </div>
+
+        <!-- Grilla de Productos -->
+        <div class="products-grid" id="products-grid">
+            <!-- Las tarjetas de productos se generarán con JavaScript -->
+        </div>
+    </main>
+
+    <!-- SIDEBAR DEL CARRITO DE COMPRAS -->
+    <aside id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <button id="btn-close-cart" class="btn-close">&times;</button>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <!-- Elementos agregados -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-amount">$0</span>
+            </div>
+            <button id="btn-checkout-whatsapp" class="btn-premium w-100">Pedir por WhatsApp</button>
+        </div>
+    </aside>
+
+    <!-- MODAL DE AUTENTICACIÓN (LOGIN / REGISTRO / RECUPERACIÓN) -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content glass-effect">
+            <button id="btn-close-auth" class="btn-close">&times;</button>
+            
+            <!-- Vista de Login -->
+            <div id="auth-view-login" class="auth-form-view">
+                <h3>Iniciar Sesión</h3>
+                <form id="form-login">
+                    <div class="form-group">
+                        <label for="login-email">Correo Electrónico</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-premium w-100">Ingresar</button>
+                </form>
+                <p class="auth-switch-text">¿No tienes cuenta? <a href="#" id="go-to-register">Regístrate aquí</a></p>
+                <p class="auth-switch-text"><a href="#" id="go-to-recover">¿Olvidaste tu contraseña?</a></p>
+            </div>
+
+            <!-- Vista de Registro -->
+            <div id="auth-view-register" class="auth-form-view hidden">
+                <h3>Crear Cuenta</h3>
+                <form id="form-register">
+                    <div class="form-group">
+                        <label for="register-email">Correo Electrónico</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Contraseña</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <button type="submit" class="btn-premium w-100">Registrarse</button>
+                </form>
+                <p class="auth-switch-text">¿Ya tienes cuenta? <a href="#" id="go-to-login">Inicia sesión</a></p>
+            </div>
+
+            <!-- Vista de Recuperación -->
+            <div id="auth-view-recover" class="auth-form-view hidden">
+                <h3>Recuperar Contraseña</h3>
+                <form id="form-recover">
+                    <div class="form-group">
+                        <label for="recover-email">Correo Electrónico</label>
+                        <input type="email" id="recover-email" required>
+                    </div>
+                    <button type="submit" class="btn-premium w-100">Enviar Enlace</button>
+                </form>
+                <p class="auth-switch-text"><a href="#" id="back-to-login">Volver al inicio de sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL PRIVADO DEL VENDEDOR (ADMINISTRADOR) -->
+    <section id="admin-section" class="admin-section hidden">
+        <div class="admin-container glass-effect">
+            <div class="admin-header">
+                <h2>Panel de Administración</h2>
+                <button id="btn-logout" class="btn-secondary">Cerrar Sesión</button>
+            </div>
+
+            <!-- Formulario CRUD de Productos -->
+            <div class="admin-grid">
+                <div class="admin-form-container">
+                    <h3 id="form-admin-title">Agregar Nuevo Producto</h3>
+                    <form id="form-product">
+                        <input type="hidden" id="product-id">
+                        
+                        <div class="form-group">
+                            <label for="prod-name">Nombre de la Joya</label>
+                            <input type="text" id="prod-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-description">Descripción de Lujo</label>
+                            <textarea id="prod-description" rows="3" required></textarea>
+                        </div>
+                        <div class="grid-2-col">
+                            <div class="form-group">
+                                <label for="prod-price">Precio ($)</label>
+                                <input type="number" id="prod-price" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-stock">Stock</label>
+                                <input type="number" id="prod-stock" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-category">Categoría</label>
+                            <select id="prod-category" required>
+                                <option value="anillos">Anillos</option>
+                                <option value="collares">Collares</option>
+                                <option value="pulseras">Pulseras</option>
+                                <option value="aros">Aros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-size">Tamaño de visualización de imagen</label>
+                            <select id="prod-size">
+                                <option value="normal">Normal</option>
+                                <option value="large">Destacado (Grande)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-image">Imagen del Computador</label>
+                            <input type="file" id="prod-image" accept="image/*">
+                            <small class="help-text">Deja en blanco si estás editando y deseas mantener la imagen actual.</small>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" id="btn-save-product" class="btn-premium">Guardar Producto</button>
+                            <button type="button" id="btn-cancel-edit" class="btn-secondary hidden">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Listado de gestión rápida -->
+                <div class="admin-list-container">
+                    <h3>Inventario Actual</h3>
+                    <div id="admin-products-list" class="admin-products-list">
+                        <!-- Items de administración inyectados dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER ELEGANTE -->
+    <footer class="luxury-footer">
+        <div class="footer-content">
+            <p class="footer-logo">MediPink</p>
+            <p class="footer-tagline">Alta Joyería Exclusiva</p>
+            <div class="footer-separator"></div>
+            <p class="footer-copy">&copy; 2026 MediPink. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts de Firebase y Lógica de Aplicación usando módulos nativos -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
+
+
